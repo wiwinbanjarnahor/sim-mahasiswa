@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="{{ url_for('tambah') }}" class="btn btn-primary mb-3">+ Tambah Mahasiswa</a>
+<table class="table table-bordered table-striped">
+  <thead>
+    <tr><th>NIM</th><th>Nama</th><th>Prodi</th><th>Angkatan</th><th>Aksi</th></tr>
+  </thead>
+  <tbody>
+  {% for m in mahasiswa %}
+    <tr>
+      <td>{{ m.nim }}</td>
+      <td>{{ m.nama }}</td>
+      <td>{{ m.prodi }}</td>
+      <td>{{ m.angkatan }}</td>
+      <td>
+        <a href="{{ url_for('edit', id=m.id) }}" class="btn btn-sm btn-warning">Edit</a>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="5" class="text-center">Belum ada data mahasiswa.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
